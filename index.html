@@ -3,14 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Finanz-TÜV | Dennis Rosenburg</title>
+    <title>Finanz-TÜV | Dennis Rosenburg – Krankenkassenwechsel, Altersvorsorgedepot 2027 & Rechner</title>
+    <meta name="description" content="Dennis Rosenburg, Bankkaufmann (IHK) in Hannover. Krankenkassenwechsel & Krankenzusatz bei der Gesundheitsreform, Altersvorsorgedepot 2027, Rentenlücke, BU-Lücke, ETF & Immobilien-Budget – kostenlos in 30 Sekunden rechnen.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { 
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; 
+            font-family: '【entity-Inter¦canonical_name=Inter】', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; 
             background: #0a0a0a;
             color: #ffffff; 
             line-height: 1.6; 
@@ -79,8 +80,8 @@
             position: fixed;
             top: 0;
             right: -100%;
-            width: 280px;
-            max-width: 85vw;
+            width: 300px;
+            max-width: 88vw;
             height: 100%;
             background: rgba(10,10,10,0.97);
             backdrop-filter: blur(12px);
@@ -89,6 +90,7 @@
             padding: 90px 30px 30px;
             transition: right 0.3s ease;
             box-shadow: -10px 0 40px rgba(0,0,0,0.5);
+            overflow-y: auto;
         }
         .mobile-nav.open { right: 0; }
         .mobile-nav a {
@@ -97,19 +99,22 @@
             text-decoration: none;
             font-family: 'Montserrat', sans-serif;
             font-weight: 600;
-            font-size: 17px;
-            padding: 16px 0;
+            font-size: 16px;
+            padding: 13px 0;
             border-bottom: 1px solid rgba(255,255,255,0.08);
             transition: color 0.2s;
         }
         .mobile-nav a:hover { color: #FFD700; }
+        .mobile-nav a.small { font-size: 14px; font-weight: 500; color: #aaa; }
         .mobile-nav .nav-label {
             color: #888;
             font-size: 12px;
             text-transform: uppercase;
             letter-spacing: 2px;
             margin-bottom: 10px;
+            margin-top: 22px;
         }
+        .mobile-nav .nav-label:first-child { margin-top: 0; }
         .nav-backdrop {
             position: fixed;
             inset: 0;
@@ -127,33 +132,47 @@
         .logo-text { font-size: 16px; letter-spacing: 4px; font-weight: 800; margin-bottom: 8px; }
         .badge { color: #999; font-size: 13px; margin-top: 8px; font-weight: 500; }
         h1 { font-size: 2.4rem; font-weight: 800; margin-bottom: 15px; line-height: 1.15; letter-spacing: -0.5px; }
-        .hero { background: linear-gradient(135deg, rgba(21, 21, 21, 0.9) 0%, rgba(0, 0, 0, 0.9) 100%); border: 1px solid rgba(255, 215, 0, 0.2); border-radius: 20px; padding: 35px; margin-bottom: 40px; box-shadow: 0 10px 40px rgba(0,0,0,0.8); text-align: center; backdrop-filter: blur(10px); }
+        .hero { background: linear-gradient(135deg, rgba(21, 21, 21, 0.9) 0%, rgba(0, 0, 0, 0.9) 100%); border: 1px solid rgba(255, 215, 0, 0.2); border-radius: 20px; padding: 35px; margin-bottom: 30px; box-shadow: 0 10px 40px rgba(0,0,0,0.8); text-align: center; backdrop-filter: blur(10px); }
         h2 { font-size: 1.6rem; margin-bottom: 18px; font-weight: 700; letter-spacing: -0.3px; }
         .hero p { color: #d4d4d4; margin-bottom: 22px; font-size: 16px; }
-        .form-group { margin-bottom: 16px; }
-        .form-hint { font-size: 13px; color: #999; margin: -8px 0 16px; text-align: center; }
-        input { width: 100%; padding: 17px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 215, 0, 0.3); border-radius: 10px; color: #fff; font-size: 16px; font-family: 'Inter', sans-serif; transition: all 0.2s; }
-        input:focus { outline: none; border-color: #FFD700; background: rgba(255, 255, 255, 0.08); box-shadow: 0 0 20px rgba(255, 215, 0, 0.15); }
-        button[type="submit"] { width: 100%; padding: 19px; background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%); color: #0a0a0a; border: none; border-radius: 10px; font-size: 18px; font-weight: 700; cursor: pointer; transition: all 0.2s; letter-spacing: 0.3px; box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3); }
-        button[type="submit"]:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255, 215, 0, 0.5); }
+        .btn-gold { display: block; width: 100%; padding: 17px; background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%); color: #0a0a0a; border: none; border-radius: 10px; font-size: 17px; font-weight: 700; cursor: pointer; transition: all 0.2s; letter-spacing: 0.3px; box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3); text-decoration: none; text-align: center; font-family: 'Montserrat', sans-serif; }
+        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255, 215, 0, 0.5); }
+        .btn-outline { display: block; width: 100%; padding: 16px; background: transparent; color: #FFD700; border: 1px solid rgba(255,215,0,0.5); border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer; text-decoration: none; text-align: center; font-family: 'Montserrat', sans-serif; margin-top: 12px; }
+        .btn-outline:hover { background: rgba(255,215,0,0.1); }
         .trust { text-align: center; font-size: 13px; color: #888; margin-top: 16px; font-weight: 500; }
-        .bereiche { margin: 60px 0 40px; }
-        .bereiche h2 { text-align: center; margin-bottom: 30px; font-size: 1.8rem; }
+
+        /* --- FOKUS --- */
+        .fokus-label { text-align: center; color: #FFD700; font-size: 12px; letter-spacing: 3px; font-weight: 800; text-transform: uppercase; margin: 10px 0 14px; }
+        .fokus-card { background: rgba(17,17,17,0.92); border: 1px solid rgba(255,215,0,0.35); border-radius: 18px; padding: 26px 24px; margin-bottom: 16px; backdrop-filter: blur(10px); }
+        .fokus-card .tag { display: inline-block; background: rgba(255,215,0,0.15); color: #FFD700; font-size: 11px; font-weight: 800; letter-spacing: 1px; padding: 6px 10px; border-radius: 20px; margin-bottom: 12px; text-transform: uppercase; }
+        .fokus-card h3 { font-size: 1.35rem; line-height: 1.25; margin-bottom: 10px; }
+        .fokus-card p { font-size: 14px; color: #c9c9c9; margin-bottom: 18px; }
+        .fokus-card a { display: inline-block; color: #0a0a0a; background: #FFD700; padding: 12px 20px; border-radius: 9px; font-weight: 700; font-size: 14px; text-decoration: none; font-family: 'Montserrat', sans-serif; }
+
+        .bereiche { margin: 50px 0 30px; }
+        .bereiche h2 { text-align: center; margin-bottom: 10px; font-size: 1.8rem; }
+        .bereiche .sub { text-align: center; color: #aaa; font-size: 14px; margin-bottom: 26px; }
         .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-        .karte { background: rgba(17, 17, 17, 0.85); border: 1px solid rgba(255, 215, 0, 0.2); border-radius: 14px; padding: 25px 20px; transition: all 0.3s; text-align: center; position: relative; overflow: hidden; backdrop-filter: blur(10px); }
+        .karte { background: rgba(17, 17, 17, 0.85); border: 1px solid rgba(255, 215, 0, 0.2); border-radius: 14px; padding: 25px 20px; transition: all 0.3s; text-align: center; position: relative; overflow: hidden; backdrop-filter: blur(10px); text-decoration: none; display: block; }
         .karte::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, #FFD700, transparent); transform: translateX(-100%); transition: transform 0.4s; }
         .karte:hover { border-color: #FFD700; transform: translateY(-4px); background: rgba(21, 21, 21, 0.9); box-shadow: 0 8px 25px rgba(255, 215, 0, 0.15); }
         .karte:hover::before { transform: translateX(0); }
         .icon { font-size: 2.2rem; margin-bottom: 12px; display: block; filter: drop-shadow(0 2px 8px rgba(255, 215, 0, 0.3)); }
+        .karte h3 { color: #fff; font-size: 16px; margin-bottom: 6px; }
         .karte p { font-size: 14px; color: #aaa; font-weight: 500; }
+        .karte .cta { display: inline-block; margin-top: 12px; font-size: 13px; color: #FFD700; font-weight: 700; }
+
+        .zk-box { background: linear-gradient(135deg, rgba(255,215,0,0.14) 0%, rgba(0,0,0,0.9) 100%); border: 1px solid rgba(255,215,0,0.35); border-radius: 20px; padding: 30px 26px; text-align: center; margin: 40px 0; }
+        .zk-box h2 { font-size: 1.5rem; }
+        .zk-box p { color: #d4d4d4; font-size: 15px; margin-bottom: 18px; }
+        .zk-box ul { list-style: none; text-align: left; max-width: 420px; margin: 0 auto 20px; font-size: 14px; color: #d4d4d4; }
+        .zk-box ul li { padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+        .zk-box ul li:last-child { border-bottom: none; }
+
         .footer { text-align: center; padding: 60px 20px 40px; color: #666; font-size: 13px; border-top: 1px solid #222; margin-top: 60px; }
         .footer strong { color: #FFD700; font-weight: 700; }
         .whatsapp { display: inline-block; background: #25D366; color: #fff; padding: 15px 32px; border-radius: 10px; text-decoration: none; margin-top: 25px; font-weight: 700; font-size: 15px; font-family: 'Montserrat', sans-serif; transition: all 0.2s; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3); }
         .whatsapp:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4); }
-        .dsgvo-checkbox { font-size: 12px; color: #999; text-align: left; display: block; margin: -5px 0 20px; line-height: 1.4; }
-        .dsgvo-checkbox input { width: auto; margin-right: 8px; transform: scale(1.1); }
-        .dsgvo-checkbox a { color: #FFD700; text-decoration: none; }
-        .social-proof { font-size: 14px; color: #fff; margin: -5px 0 16px; background: rgba(17,17,17,0.85); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,215,0,0.2); }
         @media (max-width: 650px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 2rem; } .hero { padding: 28px 22px; } .container { padding: 15px; } .karte { padding: 22px 18px; } .bereiche h2 { font-size: 1.5rem; } .logo-text { font-size: 14px; letter-spacing: 3px; } .logo { width: 220px; } }
     </style>
 </head>
@@ -164,10 +183,21 @@
     </button>
     <div class="nav-backdrop" id="navBackdrop"></div>
     <nav class="mobile-nav" id="mobileNav">
-        <div class="nav-label">Navigation</div>
+        <div class="nav-label">Startseite</div>
         <a href="/">Startseite</a>
-        <a href="/d2/">Für Vereinsfreunde</a>
-        <a href="/yachtversicherung.html">Für Yachtingfreunde</a>
+        <div class="nav-label">Aktuell im Fokus</div>
+        <a href="/krankenkassenwechsel/">Gesundheitsreform – Krankenkassenwechsel & Krankenzusatz</a>
+        <a href="/altersvorsorgedepot-2027/">Altersvorsorgedepot 2027</a>
+        <div class="nav-label">Rechner – 30 Sekunden</div>
+        <a href="/altersvorsorge/">Rentenlücken-Rechner</a>
+        <a href="/berufsunfaehigkeit/">BU-Lückenrechner</a>
+        <a href="/geldanlage/">ETF-Rechner</a>
+        <a href="/immobilie/">Immobilien-Budget-Rechner</a>
+        <div class="nav-label">Komplett-Check</div>
+        <a href="https://zukunftskompass-hannover.de/dennis-rosenburg">Zukunftskompass – 2-Minuten-Check (anonym)</a>
+        <div class="nav-label">Rechtliches</div>
+        <a href="impressum.html" class="small">Impressum</a>
+        <a href="datenschutz.html" class="small">Datenschutz</a>
     </nav>
 
     <video autoplay muted loop playsinline class="video-bg">
@@ -180,37 +210,63 @@
             <p class="logo-text gold">HOL DIR DEINEN FINANZ-TÜV</p>
             <p class="badge">Ich bin unabhängiger Berater für Privatkunden und Selbstständige | Mein Verdienst ist deine Empfehlung!</p>
         </div>
+
         <div class="hero">
-            <h2>Sei dabei und hol dir meinen <span class="gold">Gratis Finanz-TÜV</span></h2>
+            <h1>Was kostet dich dein Geld <span class="gold">jeden Monat</span>, ohne dass du es merkst?</h1>
             <p>Seit 2010 bin ich im Bankwesen – von der Ausbildung bei der Volksbank, über Jahre als Privatkundenberater und stellv. Filialleiter aktiv, bis zum Filialleiter ab 2019. Ich vergleiche für dich 500+ Versicherer & 8000 ETFs und Anlagemöglichkeiten und berate dich unabhängig zu Altersvorsorge & Immobilien – auf Augenhöhe.</p>
-            <p style="margin-bottom: 28px;">Trag dich jetzt ein und du bekommst den Finanz-TÜV als einer der Ersten zugeschickt.</p>
-            
-            <form id="wartelisteForm" action="https://formsubmit.co/investdero@gmail.com" method="POST">
-                <input type="hidden" name="_next" value="https://verstehdeingeld.de/danke.html">
-                <input type="hidden" name="_subject" value="Neuer Finanz-TÜV Lead!">
-                <input type="hidden" name="_captcha" value="false">
-                <input type="hidden" name="_template" value="table">
-                
-                <div class="form-group"><input type="text" name="name" placeholder="Dein Vorname" required></div>
-                <div class="form-group"><input type="email" name="email" placeholder="Deine E-Mail"></div>
-                <div class="form-group"><input type="tel" name="phone" placeholder="Deine Handynummer für WhatsApp"></div>
-                <p class="form-hint">Bitte E-Mail oder Handynummer angeben</p>
-                
-                <p class="social-proof">
-                    ✓ <strong style="color: #FFD700;">Heute schon <span id="dl-counter">37</span>x angefordert</strong> – 100% kostenlos & unverbindlich
-                </p>
-                
-                <label class="dsgvo-checkbox">
-                    <input type="checkbox" name="datenschutz" required>
-                    Ich stimme der Verarbeitung meiner Daten gemäß der <a href="datenschutz.html" target="_blank">Datenschutzerklärung</a> zu. Ich kann mich jederzeit abmelden.
-                </label>
-                
-                <button type="submit">🚀 Jetzt kostenlos Finanz-TÜV sichern</button>
-                <p class="trust">Kein Spam. Nur 1 Nachricht mit allgemeinem Finanz-TÜV + wir besprechen dann gerne deinen persönlichen TÜV.</p>
-            </form>
+            <p style="margin-bottom: 28px;">Rechne es dir in 30 Sekunden selbst aus. Kostenlos, ohne Anmeldung.</p>
+            <a href="#rechner" class="btn-gold">Rechner starten – 30 Sekunden</a>
+            <a href="https://zukunftskompass-hannover.de/dennis-rosenburg" class="btn-outline">Komplett-Check in 2 Min. – anonym, ohne Anmeldung</a>
+            <p class="trust">Kein Spam. Erst Ergebnis, dann entscheidest du, ob wir sprechen.</p>
         </div>
+
+        <!-- ================= FOKUS-BLOCK – HIER NUR DIESE STELLE ÄNDERN ================= -->
+        <!-- FOKUS ÄNDERN - ANFANG: Titel, Text und Link hier tauschen, Rest bleibt gleich -->
+        <div class="fokus-label">🔥 Aktuell im Fokus</div>
+
+        <div class="fokus-card">
+            <span class="tag">Gesundheitsreform</span>
+            <h3>Krankenkasse wechseln oder Krankenzusatz?</h3>
+            <p>Die Beiträge steigen. Ein Wechsel kann dir mehrere hundert Euro im Jahr sparen – aber nur, wenn Leistungen und Zusatzbeitrag wirklich passen. Oder ist ein Krankenzusatz für Zahn & Krankenhaus die bessere Lösung für dich?</p>
+            <a href="/krankenkassenwechsel/">Zum Krankenkassen-Check →</a>
+        </div>
+
+        <div class="fokus-card">
+            <span class="tag">Altersvorsorge ab 2027</span>
+            <h3>Altersvorsorgedepot 2027 – das neue Riester?</h3>
+            <p>Ab 2027 kommt das staatlich geförderte Altersvorsorgedepot. Was gilt wirklich, wer bekommt Förderung und für wen lohnt es sich mehr als ein normales ETF-Depot?</p>
+            <a href="/altersvorsorgedepot-2027/">Zum Depot-Check →</a>
+        </div>
+        <!-- FOKUS ÄNDERN - ENDE -->
+
+        <div class="bereiche" id="rechner">
+            <h2>Rechne es dir selbst aus: <span class="gold">4 Rechner</span></h2>
+            <p class="sub">30 Sekunden, kostenlos, ohne Anmeldung – Ergebnis sofort.</p>
+            <div class="grid">
+                <a href="/altersvorsorge/" class="karte"><span class="icon">👴</span><h3>RENTENLÜCKE</h3><p>Reicht meine Rente später?</p><span class="cta">Jetzt rechnen →</span></a>
+                <a href="/berufsunfaehigkeit/" class="karte"><span class="icon">💼</span><h3>BU-LÜCKE</h3><p>Bin ich bei Krankheit geschützt?</p><span class="cta">Jetzt rechnen →</span></a>
+                <a href="/geldanlage/" class="karte"><span class="icon">📈</span><h3>ETF vs. TAGESGELD</h3><p>Arbeitet mein Geld für mich?</p><span class="cta">Jetzt rechnen →</span></a>
+                <a href="/immobilie/" class="karte"><span class="icon">🏠</span><h3>IMMOBILIEN-BUDGET</h3><p>Was kann ich mir leisten?</p><span class="cta">Jetzt rechnen →</span></a>
+                <a href="/krankenkassenwechsel/" class="karte"><span class="icon">🏥</span><h3>KRANKENKASSE</h3><p>Wechseln oder Zusatz?</p><span class="cta">Zum Check →</span></a>
+                <a href="/altersvorsorgedepot-2027/" class="karte"><span class="icon">🔑</span><h3>DEPOT 2027</h3><p>Lohnt sich das neue Depot?</p><span class="cta">Zum Check →</span></a>
+            </div>
+        </div>
+
+        <div class="zk-box">
+            <h2>Einmal <span class="gold">alles</span> checken?</h2>
+            <p>Die Rechner oben zeigen dir je 1 Bereich. Willst du die komplette Auswertung über alle Bereiche?</p>
+            <ul>
+                <li>✓ 8 Fragen – ca. 2 Minuten</li>
+                <li>✓ Anonym – ohne Anmeldung</li>
+                <li>✓ Ergebnis sofort sichtbar</li>
+                <li>✓ Danach: Termin online 30 Min. oder persönlich in Hannover 60 Min.</li>
+            </ul>
+            <a href="https://zukunftskompass-hannover.de/dennis-rosenburg" class="btn-gold">Zum 2-Minuten-Check auf Zukunftskompass →</a>
+            <p class="trust" style="margin-top:14px;">Zukunftskompass Hannover – Dennis Rosenburg, Bankkaufmann (IHK)</p>
+        </div>
+
         <div class="bereiche">
-            <h2>Was dich erwartet: <span class="gold">Diese 7 Bereiche</span> checke ich für dich</h2>
+            <h2>Was dich erwartet: <span class="gold">Diese Bereiche</span> checke ich für dich</h2>
             <div class="grid">
                 <div class="karte"><span class="icon">🛡️</span><h3>VERSICHERUNGEN</h3><p>Zahl ich zu viel?</p></div>
                 <div class="karte"><span class="icon">🏥</span><h3>KRANKENVERSICHERUNG</h3><p>GKV oder PKV?</p></div>
@@ -221,33 +277,15 @@
                 <div class="karte"><span class="icon">🔑</span><h3>IMMOBILIENVERMITTLUNG</h3><p>Kaufen, verkaufen oder finanzieren?</p></div>
             </div>
         </div>
+
         <div class="footer">
             <p><strong>Dennis Rosenburg | Finanzberater bei SwissLife Select</strong></p>
             <p style="margin: 14px 0; line-height: 1.6;">IHK-Zulassung §34d GewO, §34f GewO, §34i GewO & §34c GewO in Beantragung. Erstinformation auf Anfrage.</p>
-            <a href="https://wa.me/491725693073?text=Hi%20Dennis,%20ich%20hab%20mich%20für%20den%20Finanz-TÜV%20eingetragen" class="whatsapp">💬 WhatsApp: Direkte Frage stellen</a>
+            <a href="https://wa.me/491725693073?text=Hi%20Dennis,%20ich%20hab%20deinen%20Rechner%20gemacht" class="whatsapp">💬 WhatsApp: Direkte Frage stellen</a>
         </div>
     </div>
     
     <script>
-        // Form-Validation
-        document.getElementById('wartelisteForm').addEventListener('submit', function(e) {
-            var email = this.querySelector('input[name="email"]').value.trim();
-            var phone = this.querySelector('input[name="phone"]').value.trim();
-            if (!email && !phone) {
-                e.preventDefault();
-                alert('Bitte gib deine E-Mail oder Handynummer an.');
-                return false;
-            }
-        });
-        
-        // Social Proof Counter
-        let dlCount = 37;
-        document.getElementById('dl-counter').innerText = dlCount;
-        setInterval(() => {
-            dlCount += Math.floor(Math.random() * 2) + 1;
-            document.getElementById('dl-counter').innerText = dlCount;
-        }, Math.random() * 180000 + 120000);
-
         // Burger Menü
         const burgerBtn = document.getElementById('burgerBtn');
         const mobileNav = document.getElementById('mobileNav');
