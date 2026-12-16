@@ -62,14 +62,16 @@ input, select{width:100%; padding:15px; background:rgba(255,255,255,0.05); borde
 input:focus, select:focus{outline:none; border-color:#FFD700;}
 select option{background:#111; color:#fff;}
 .result{background:#000; border:1px solid rgba(255,215,0,0.3); border-radius:12px; padding:18px; margin-top:6px;}
-.result .row{display:flex; justify-content:space-between; padding:6px 0; font-size:14px; color:#aaa;}
-.result .row b{color:#fff;}
-.result .big{display:flex; justify-content:space-between; border-top:1px solid #222; padding-top:12px; margin-top:8px; font-weight:700;}
-.result .big span:last-child{color:#FFD700; font-size:1.4rem; font-family:'Montserrat',sans-serif;}
-table{width:100%; border-collapse:collapse; font-size:14px; margin:12px 0;}
-th,td{border-bottom:1px solid #222; padding:10px 8px; text-align:left; color:#d4d4d4; vertical-align:top;}
-th{color:#FFD700; font-family:'Montserrat',sans-serif; font-size:13px;}
-.info-box{background:#111; border:1px solid rgba(255,215,0,0.3); border-radius:12px; padding:16px; margin-top:14px; font-size:13px; color:#d4d4d4;}
+.result .row{display:flex; justify-content:space-between; gap:12px; padding:6px 0; font-size:14px; color:#aaa;}
+.result .row b{color:#fff; text-align:right; white-space:nowrap;}
+.result .big{display:flex; justify-content:space-between; gap:12px; border-top:1px solid #222; padding-top:12px; margin-top:8px; font-weight:700;}
+.result .big span:last-child{color:#FFD700; font-size:1.3rem; font-family:'Montserrat',sans-serif; text-align:right; white-space:nowrap;}
+.info-box{background:#111; border:1px solid rgba(255,215,0,0.3); border-radius:12px; padding:16px; margin-top:14px; font-size:13px; color:#d4d4d4; line-height:1.6;}
+.leistung-list{ display:flex; flex-direction:column; gap:12px; margin:16px 0; }
+.leistung-item{ background:#000; border:1px solid #222; border-radius:12px; padding:16px; }
+.leistung-item b{ display:block; color:#fff; font-size:15px; font-family:'Montserrat',sans-serif; margin-bottom:6px; }
+.leistung-item span{ display:block; font-size:13px; color:#aaa; line-height:1.5; }
+.leistung-item span i{ color:#FFD700; font-style:normal; font-weight:700; }
 .faq-item{border-bottom:1px solid #222; padding:14px 0;}
 .faq-item:last-child{border-bottom:none;}
 .faq-item h3{font-size:15px; color:#fff; margin:0 0 6px;}
@@ -79,7 +81,7 @@ th{color:#FFD700; font-family:'Montserrat',sans-serif; font-size:13px;}
 .footer{text-align:center; padding:60px 20px 40px; color:#666; font-size:13px; border-top:1px solid #222; margin-top:40px;}
 .footer strong{color:#FFD700;}
 .whatsapp{display:inline-block; background:#25D366; color:#fff; padding:15px 32px; border-radius:10px; text-decoration:none; margin-top:20px; font-weight:700; font-size:15px; font-family:'Montserrat',sans-serif;}
-@media(max-width:650px){h1{font-size:1.9rem;} .hero{padding:28px 22px;} .container{padding:15px;} .logo{width:220px;}}
+@media(max-width:650px){h1{font-size:1.9rem;} .hero{padding:28px 22px;} .container{padding:15px;} .logo{width:220px;} .result .big span:last-child{font-size:1.15rem;}}
 </style>
 </head>
 <body>
@@ -150,16 +152,17 @@ Höchstsatz: <b style="color:#fff;">4,39%</b> · Niedrigstsatz: <b style="color:
 <p>Das wird oft falsch gesagt. Richtig ist:</p>
 <p><strong style="color:#fff;">Gleich ist nur der gesetzliche Basis-Katalog:</strong> Arzt, Krankenhaus, Medikamente in der Grundversorgung. Das ist gesetzlich vorgeschrieben.</p>
 <p><strong style="color:#fff;">Unterschiedlich ist alles, was darüber hinausgeht – und das ist viel:</strong></p>
-<table>
-<tr><th>Leistung</th><th>Von Kasse zu Kasse?</th><th>Was du prüfen musst</th></tr>
-<tr><td>Bonusprogramm</td><td>Ja – komplett unterschiedlich</td><td>Höhe, Bedingungen, Auszahlung</td></tr>
-<tr><td>Zahnreinigung, Zahnzusatz</td><td>Ja</td><td>Zuschuss-Höhe, wie oft, welche Kasse</td></tr>
-<tr><td>Osteopathie, Heilpraktiker</td><td>Ja</td><td>Ob überhaupt, wie viel € / Jahr</td></tr>
-<tr><td>Sport, Prävention, Impfungen</td><td>Ja</td><td>Zuschüsse für Fitness, Kurse, Reisen</td></tr>
-<tr><td>Krankenhaus: 1-Bett, Chefarzt</td><td>Ja – nur mit Zusatz</td><td>Nur über Krankenzusatz, nicht GKV</td></tr>
-<tr><td>Wahltarife, Krankengeld, Selbstbehalt</td><td>Ja</td><td>Individuell, nicht für jeden sinnvoll</td></tr>
-<tr><td>Service: App, Hotline, Geschäftsstellen</td><td>Ja</td><td>Erreichbarkeit, Bearbeitungszeit</td></tr>
-</table>
+
+<div class="leistung-list">
+  <div class="leistung-item"><b>🎁 Bonusprogramm</b><span><i>Unterschied: komplett unterschiedlich</i><br>Prüfen: Höhe, Bedingungen, Auszahlung</span></div>
+  <div class="leistung-item"><b>🦷 Zahnreinigung & Zahnzusatz</b><span><i>Unterschied: Ja</i><br>Prüfen: Zuschuss-Höhe, wie oft, welche Kasse</span></div>
+  <div class="leistung-item"><b>💆 Osteopathie & Heilpraktiker</b><span><i>Unterschied: Ja</i><br>Prüfen: Ob überhaupt, wie viel € / Jahr</span></div>
+  <div class="leistung-item"><b>🏃 Sport, Prävention & Impfungen</b><span><i>Unterschied: Ja</i><br>Prüfen: Zuschüsse für Fitness, Kurse, Reisen</span></div>
+  <div class="leistung-item"><b>🏥 Krankenhaus: 1-Bett & Chefarzt</b><span><i>Unterschied: Ja – nur mit Zusatz</i><br>Prüfen: Nur über Krankenzusatz, nicht über GKV</span></div>
+  <div class="leistung-item"><b>📋 Wahltarife, Krankengeld & Selbstbehalt</b><span><i>Unterschied: Ja</i><br>Prüfen: Individuell, nicht für jeden sinnvoll</span></div>
+  <div class="leistung-item"><b>📱 Service: App, Hotline & Geschäftsstellen</b><span><i>Unterschied: Ja</i><br>Prüfen: Erreichbarkeit, Bearbeitungszeit</span></div>
+</div>
+
 <div class="info-box" style="border-color:rgba(255,100,100,0.4);">
 <b style="color:#FFD700;">Ab 2027 – bitte genau prüfen:</b><br>
 Die Kassen beschließen Sätze und Zusatzleistungen für 2027 im Dezember 2026 neu. Es gibt aktuell keine verlässliche Liste, welche Kasse ab 2027 genau welche Zusatzleistung in welcher Höhe anbietet. Verlass dich nicht auf alte Vergleichstabellen aus 2025 oder Anfang 2026.<br><br>
