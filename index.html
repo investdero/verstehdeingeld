@@ -1,327 +1,272 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Finanz-TÜV | Dennis Rosenburg – Krankenkassenwechsel, Altersvorsorgedepot 2027 & Rechner</title>
-    <meta name="description" content="Dennis Rosenburg, Bankkaufmann (IHK) in Hannover. Krankenkassenwechsel & Krankenzusatz bei der Gesundheitsreform, Altersvorsorgedepot 2027, Rentenlücke, BU-Lücke, ETF & Immobilien-Budget – kostenlos in 30 Sekunden rechnen.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { 
-            font-family: '【entity-Inter¦canonical_name=Inter】', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; 
-            background: #0a0a0a;
-            color: #ffffff; 
-            line-height: 1.6; 
-            -webkit-font-smoothing: antialiased; 
-            overflow-x: hidden;
-        }
-        .video-bg {
-            position: fixed;
-            top: 50%;
-            left: 75%;
-            min-width: 125%;
-            min-height: 125%;
-            width: auto;
-            height: auto;
-            transform: translateX(-50%) translateY(-50%) scale(1.1);
-            z-index: -2;
-            object-fit: cover;
-        }
-        .overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(10, 10, 10, 0.88);
-            z-index: -1;
-            pointer-events: none;
-        }
-        h1, h2, h3, button { font-family: 'Montserrat', sans-serif; }
-        .gold { color: #FFD700; }
-        .container { max-width: 720px; margin: 0 auto; padding: 20px; position: relative; z-index: 1; }
-
-        /* --- Burger Menü --- */
-        .burger-btn {
-            position: fixed;
-            top: 18px;
-            right: 18px;
-            z-index: 200;
-            background: rgba(17,17,17,0.9);
-            border: 1px solid rgba(255,215,0,0.3);
-            border-radius: 10px;
-            width: 48px;
-            height: 48px;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-            transition: all 0.2s;
-        }
-        .burger-btn:hover { border-color: #FFD700; }
-        .burger-btn span {
-            display: block;
-            width: 22px;
-            height: 2px;
-            background: #FFD700;
-            border-radius: 2px;
-            transition: all 0.25s;
-        }
-        .burger-btn.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-        .burger-btn.open span:nth-child(2) { opacity: 0; }
-        .burger-btn.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-        .mobile-nav {
-            position: fixed;
-            top: 0;
-            right: -100%;
-            width: 300px;
-            max-width: 88vw;
-            height: 100%;
-            background: rgba(10,10,10,0.97);
-            backdrop-filter: blur(12px);
-            border-left: 1px solid rgba(255,215,0,0.2);
-            z-index: 199;
-            padding: 90px 30px 30px;
-            transition: right 0.3s ease;
-            box-shadow: -10px 0 40px rgba(0,0,0,0.5);
-            overflow-y: auto;
-        }
-        .mobile-nav.open { right: 0; }
-        .mobile-nav a {
-            display: block;
-            color: #d4d4d4;
-            text-decoration: none;
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 600;
-            font-size: 16px;
-            padding: 13px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.08);
-            transition: color 0.2s;
-        }
-        .mobile-nav a:hover { color: #FFD700; }
-        .mobile-nav a.small { font-size: 14px; font-weight: 500; color: #aaa; }
-        .mobile-nav .nav-label {
-            color: #888;
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 10px;
-            margin-top: 22px;
-        }
-        .mobile-nav .nav-label:first-child { margin-top: 0; }
-        .nav-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.5);
-            z-index: 198;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s;
-        }
-        .nav-backdrop.open { opacity: 1; pointer-events: all; }
-        /* --- Ende Burger Menü --- */
-
-        .header { text-align: center; padding: 50px 20px 30px; }
-        .logo { width: 280px; height: auto; margin: 0 auto 15px; display: block; filter: drop-shadow(0 0 25px rgba(255, 215, 0, 0.4)); }
-        .logo-text { font-size: 16px; letter-spacing: 4px; font-weight: 800; margin-bottom: 8px; }
-        .badge { color: #999; font-size: 13px; margin-top: 8px; font-weight: 500; }
-        h1 { font-size: 2.4rem; font-weight: 800; margin-bottom: 15px; line-height: 1.15; letter-spacing: -0.5px; }
-        .hero { background: linear-gradient(135deg, rgba(21, 21, 21, 0.9) 0%, rgba(0, 0, 0, 0.9) 100%); border: 1px solid rgba(255, 215, 0, 0.2); border-radius: 20px; padding: 35px; margin-bottom: 30px; box-shadow: 0 10px 40px rgba(0,0,0,0.8); text-align: center; backdrop-filter: blur(10px); }
-        h2 { font-size: 1.6rem; margin-bottom: 18px; font-weight: 700; letter-spacing: -0.3px; }
-        .hero p { color: #d4d4d4; margin-bottom: 22px; font-size: 16px; }
-        .btn-gold { display: block; width: 100%; padding: 17px; background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%); color: #0a0a0a; border: none; border-radius: 10px; font-size: 17px; font-weight: 700; cursor: pointer; transition: all 0.2s; letter-spacing: 0.3px; box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3); text-decoration: none; text-align: center; font-family: 'Montserrat', sans-serif; }
-        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255, 215, 0, 0.5); }
-        .btn-outline { display: block; width: 100%; padding: 16px; background: transparent; color: #FFD700; border: 1px solid rgba(255,215,0,0.5); border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer; text-decoration: none; text-align: center; font-family: 'Montserrat', sans-serif; margin-top: 12px; }
-        .btn-outline:hover { background: rgba(255,215,0,0.1); }
-        .trust { text-align: center; font-size: 13px; color: #888; margin-top: 16px; font-weight: 500; }
-
-        /* --- FOKUS --- */
-        .fokus-label { text-align: center; color: #FFD700; font-size: 12px; letter-spacing: 3px; font-weight: 800; text-transform: uppercase; margin: 10px 0 14px; }
-        .fokus-card { background: rgba(17,17,17,0.92); border: 1px solid rgba(255,215,0,0.35); border-radius: 18px; padding: 26px 24px; margin-bottom: 16px; backdrop-filter: blur(10px); }
-        .fokus-card .tag { display: inline-block; background: rgba(255,215,0,0.15); color: #FFD700; font-size: 11px; font-weight: 800; letter-spacing: 1px; padding: 6px 10px; border-radius: 20px; margin-bottom: 12px; text-transform: uppercase; }
-        .fokus-card h3 { font-size: 1.35rem; line-height: 1.25; margin-bottom: 10px; }
-        .fokus-card p { font-size: 14px; color: #c9c9c9; margin-bottom: 18px; }
-        .fokus-card a { display: inline-block; color: #0a0a0a; background: #FFD700; padding: 12px 20px; border-radius: 9px; font-weight: 700; font-size: 14px; text-decoration: none; font-family: 'Montserrat', sans-serif; }
-
-        .bereiche { margin: 50px 0 30px; }
-        .bereiche h2 { text-align: center; margin-bottom: 10px; font-size: 1.8rem; }
-        .bereiche .sub { text-align: center; color: #aaa; font-size: 14px; margin-bottom: 26px; }
-        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-        .karte { background: rgba(17, 17, 17, 0.85); border: 1px solid rgba(255, 215, 0, 0.2); border-radius: 14px; padding: 25px 20px; transition: all 0.3s; text-align: center; position: relative; overflow: hidden; backdrop-filter: blur(10px); text-decoration: none; display: block; }
-        .karte::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, #FFD700, transparent); transform: translateX(-100%); transition: transform 0.4s; }
-        .karte:hover { border-color: #FFD700; transform: translateY(-4px); background: rgba(21, 21, 21, 0.9); box-shadow: 0 8px 25px rgba(255, 215, 0, 0.15); }
-        .karte:hover::before { transform: translateX(0); }
-        .icon { font-size: 2.2rem; margin-bottom: 12px; display: block; filter: drop-shadow(0 2px 8px rgba(255, 215, 0, 0.3)); }
-        .karte h3 { color: #fff; font-size: 16px; margin-bottom: 6px; }
-        .karte p { font-size: 14px; color: #aaa; font-weight: 500; }
-        .karte .cta { display: inline-block; margin-top: 12px; font-size: 13px; color: #FFD700; font-weight: 700; }
-
-        .zk-box { background: linear-gradient(135deg, rgba(255,215,0,0.14) 0%, rgba(0,0,0,0.9) 100%); border: 1px solid rgba(255,215,0,0.35); border-radius: 20px; padding: 30px 26px; text-align: center; margin: 40px 0; }
-        .zk-box h2 { font-size: 1.5rem; }
-        .zk-box p { color: #d4d4d4; font-size: 15px; margin-bottom: 18px; }
-        .zk-box ul { list-style: none; text-align: left; max-width: 420px; margin: 0 auto 20px; font-size: 14px; color: #d4d4d4; }
-        .zk-box ul li { padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
-        .zk-box ul li:last-child { border-bottom: none; }
-
-        .footer { text-align: center; padding: 60px 20px 40px; color: #666; font-size: 13px; border-top: 1px solid #222; margin-top: 60px; }
-        .footer strong { color: #FFD700; font-weight: 700; }
-        .whatsapp { display: inline-block; background: #25D366; color: #fff; padding: 15px 32px; border-radius: 10px; text-decoration: none; margin-top: 25px; font-weight: 700; font-size: 15px; font-family: 'Montserrat', sans-serif; transition: all 0.2s; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3); }
-        .whatsapp:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4); }
-        @media (max-width: 650px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 2rem; } .hero { padding: 28px 22px; } .container { padding: 15px; } .karte { padding: 22px 18px; } .bereiche h2 { font-size: 1.5rem; } .logo-text { font-size: 14px; letter-spacing: 3px; } .logo { width: 220px; } }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Versteh Dein Geld – Dein Geld-Check in 30 Sek. | Rechner, Sparen, Krankenkasse, Altersvorsorge | Dennis Rosenburg Hannover</title>
+<meta name="description" content="Versteh Dein Geld: Dein Geld-Check in 30 Sekunden. Rechne deine Rentenlücke, BU-Lücke, ETF, Haus-Budget oder Sparpotenzial aus. Aktuell im Fokus: Gesundheitsreform – Krankenkassenwechsel & Krankenzusatz + Altersvorsorgedepot 2027 mit 50% Förderung. Oder Versicherungen wechseln & sparen. Termin direkt online buchen. Hannover, Sehnde, Springe, Hildesheim, Lehrte. Dennis Rosenburg, Bankkaufmann (IHK), §34d D-S99A-TDKWC-91, §34f D-F-133-56EH-08.">
+<link rel="canonical" href="https://verstehdeingeld.de/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Dennis Rosenburg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Versteh Dein Geld – Dein Geld-Check in 30 Sekunden">
+<meta property="og:description" content="Rechner in 30 Sek. + Aktuell: Gesundheitsreform & Altersvorsorgedepot 2027 mit 50% Förderung + Versicherungen wechseln & sparen. Termin direkt buchen.">
+<meta property="og:url" content="https://verstehdeingeld.de/">
+<meta property="og:image" content="https://verstehdeingeld.de/logo.PNG">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Versteh Dein Geld",
+  "url": "https://verstehdeingeld.de/",
+  "author": {"@type": "Person", "name": "Dennis Rosenburg", "jobTitle": "Bankkaufmann (IHK), Finanzberater", "url": "https://verstehdeingeld.de/", "sameAs": ["https://www.instagram.com/dennis.rosenburg.sls", "https://zukunftskompass-hannover.de/dennis-rosenburg"]},
+  "inLanguage": "de-DE",
+  "about": {"@type": "Thing", "name": "Geld-Check, Rechner, Versicherungen wechseln, Krankenkassenwechsel, Altersvorsorgedepot"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Dennis Rosenburg",
+  "jobTitle": "Bankkaufmann (IHK), Finanzberater",
+  "url": "https://verstehdeingeld.de/",
+  "sameAs": ["https://www.instagram.com/dennis.rosenburg.sls", "https://zukunftskompass-hannover.de/dennis-rosenburg"],
+  "areaServed": ["Hannover", "Sehnde", "Springe", "Hildesheim", "Lehrte"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Was ist Versteh Dein Geld?", "acceptedAnswer": {"@type": "Answer", "text": "Versteh Dein Geld ist der Geld-Check von Dennis Rosenburg aus Hannover. Hier rechnest du in 30 Sekunden deine Rentenlücke, BU-Lücke, ETF, Haus-Budget oder dein Sparpotenzial bei Versicherungen aus – kostenlos und unverbindlich. Für den Komplett-Check gibt es den Zukunftskompass."}},
+    {"@type": "Question", "name": "Was ist aktuell im Fokus?", "acceptedAnswer": {"@type": "Answer", "text": "Aktuell: Gesundheitsreform – Krankenkassenwechsel und Krankenzusatz ab 2027 / 2028, und das Altersvorsorgedepot 2027 mit 50 Prozent Förderung auf die ersten 360 Euro im Jahr, bis 540 Euro plus 300 Euro je Kind."}},
+    {"@type": "Question", "name": "Wie kann ich einen Termin bei Dennis Rosenburg buchen?", "acceptedAnswer": {"@type": "Answer", "text": "Über den Termin-Button auf der Startseite, über WhatsApp unter 0172-5693073 oder über den Zukunftskompass-Check mit anschließender Terminbuchung."}},
+    {"@type": "Question", "name": "Was ist der Unterschied zwischen Versteh Dein Geld und Zukunftskompass?", "acceptedAnswer": {"@type": "Answer", "text": "Versteh Dein Geld ist der Geld-Check für ein einzelnes Thema. Zukunftskompass ist der Komplett-Check über 8 Bereiche in 2 Minuten, anonym, mit Ergebnis sofort."}}
+  ]
+}
+</script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; background:#0a0a0a; color:#fff; line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+.video-bg { position:fixed; top:50%; left:75%; min-width:125%; min-height:125%; width:auto; height:auto; transform:translateX(-50%) translateY(-50%) scale(1.1); z-index:-2; object-fit:cover; }
+.overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(10,10,10,0.88); z-index:-1; pointer-events:none; }
+h1,h2,h3,button { font-family:'Montserrat',sans-serif; }
+.gold { color:#FFD700; }
+.container { max-width:720px; margin:0 auto; padding:20px; position:relative; z-index:1; }
+.burger-btn { position:fixed; top:18px; right:18px; z-index:200; background:rgba(17,17,17,0.9); border:1px solid rgba(255,215,0,0.3); border-radius:10px; width:48px; height:48px; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; }
+.burger-btn span { display:block; width:22px; height:2px; background:#FFD700; border-radius:2px; transition:all 0.25s; }
+.burger-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg);} .burger-btn.open span:nth-child(2){opacity:0;} .burger-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mobile-nav { position:fixed; top:0; right:-100%; width:300px; max-width:88vw; height:100%; background:rgba(10,10,10,0.97); backdrop-filter:blur(12px); border-left:1px solid rgba(255,215,0,0.2); z-index:199; padding:90px 30px 30px; transition:right 0.3s ease; overflow-y:auto; }
+.mobile-nav.open{right:0;}
+.mobile-nav a { display:block; color:#d4d4d4; text-decoration:none; font-family:'Montserrat',sans-serif; font-weight:600; font-size:16px; padding:13px 0; border-bottom:1px solid rgba(255,255,255,0.08); }
+.mobile-nav a:hover{color:#FFD700;}
+.mobile-nav a.small{font-size:14px; font-weight:500; color:#aaa;}
+.mobile-nav .nav-label{color:#888; font-size:12px; text-transform:uppercase; letter-spacing:2px; margin-bottom:10px; margin-top:22px;}
+.mobile-nav .nav-label:first-child{margin-top:0;}
+.nav-backdrop{position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:198; opacity:0; pointer-events:none; transition:opacity 0.3s;}
+.nav-backdrop.open{opacity:1; pointer-events:all;}
+.header{text-align:center; padding:50px 20px 20px;}
+.logo{width:280px; height:auto; margin:0 auto 15px; display:block; filter:drop-shadow(0 0 25px rgba(255,215,0,0.4));}
+.logo-text{font-size:16px; letter-spacing:4px; font-weight:800; margin-bottom:8px;}
+.badge{color:#999; font-size:13px; margin-top:8px; font-weight:500;}
+h1{font-size:2.4rem; font-weight:800; margin-bottom:15px; line-height:1.15; letter-spacing:-0.5px;}
+.hero{background:linear-gradient(135deg,rgba(21,21,21,0.9) 0%,rgba(0,0,0,0.9) 100%); border:1px solid rgba(255,215,0,0.2); border-radius:20px; padding:35px; margin-bottom:30px; box-shadow:0 10px 40px rgba(0,0,0,0.8); text-align:center; backdrop-filter:blur(10px);}
+h2{font-size:1.6rem; margin-bottom:14px; font-weight:700;}
+.hero p{color:#d4d4d4; margin-bottom:18px; font-size:16px;}
+.btn-gold{display:block; width:100%; padding:17px; background:linear-gradient(135deg,#FFD700 0%,#FFA500 100%); color:#0a0a0a; border:none; border-radius:10px; font-size:17px; font-weight:700; cursor:pointer; text-decoration:none; text-align:center; font-family:'Montserrat',sans-serif;}
+.btn-gold:hover{transform:translateY(-2px);}
+.btn-outline{display:block; width:100%; padding:16px; background:transparent; color:#FFD700; border:1px solid rgba(255,215,0,0.5); border-radius:10px; font-size:16px; font-weight:700; text-decoration:none; text-align:center; font-family:'Montserrat',sans-serif; margin-top:12px;}
+.btn-booking{display:block; width:100%; padding:17px; background:#fff; color:#0a0a0a; border:none; border-radius:10px; font-size:17px; font-weight:800; cursor:pointer; text-decoration:none; text-align:center; font-family:'Montserrat',sans-serif; margin-top:12px;}
+.btn-booking:hover{transform:translateY(-2px);}
+.card{background:rgba(17,17,17,0.92); border:1px solid rgba(255,215,0,0.25); border-radius:18px; padding:26px 24px; margin-bottom:20px; backdrop-filter:blur(10px);}
+.card h2{font-size:1.4rem;}
+.card h3{font-size:1.15rem; margin:18px 0 8px;}
+.card p, .card li{font-size:15px; color:#d4d4d4;}
+.card ul{padding-left:18px; margin:10px 0;}
+.card li{margin-bottom:6px;}
+.grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:16px 0;}
+.tile{background:#000; border:1px solid rgba(255,215,0,0.3); border-radius:14px; padding:20px 16px; text-align:center; text-decoration:none; display:block;}
+.tile:hover{border-color:#FFD700; transform:translateY(-2px);}
+.tile .emoji{font-size:28px; display:block; margin-bottom:8px;}
+.tile b{color:#fff; font-family:'Montserrat',sans-serif; font-size:15px; display:block; margin-bottom:6px;}
+.tile span{color:#aaa; font-size:13px; line-height:1.4; display:block;}
+.focus-card{background:linear-gradient(135deg,rgba(255,215,0,0.12) 0%,rgba(0,0,0,0.9) 100%); border:1px solid rgba(255,215,0,0.4); border-radius:18px; padding:26px 24px; margin-bottom:20px;}
+.focus-card h2{font-size:1.4rem;}
+.focus-card p{font-size:15px; color:#d4d4d4;}
+.focus-card .tag{display:inline-block; background:#FFD700; color:#000; font-size:11px; font-weight:800; padding:5px 10px; border-radius:20px; margin-bottom:12px; font-family:'Montserrat',sans-serif; letter-spacing:0.5px;}
+.sparen-card{background:linear-gradient(135deg,rgba(37,211,102,0.12) 0%,rgba(0,0,0,0.9) 100%); border:1px solid rgba(37,211,102,0.4); border-radius:18px; padding:26px 24px; margin-bottom:20px;}
+.sparen-card h2{font-size:1.4rem;}
+.sparen-card p{font-size:15px; color:#d4d4d4;}
+.sparen-card .tag{display:inline-block; background:#25D366; color:#000; font-size:11px; font-weight:800; padding:5px 10px; border-radius:20px; margin-bottom:12px; font-family:'Montserrat',sans-serif; letter-spacing:0.5px;}
+.zk-box{background:linear-gradient(135deg,rgba(255,215,0,0.14) 0%,rgba(0,0,0,0.9) 100%); border:1px solid rgba(255,215,0,0.35); border-radius:20px; padding:30px 26px; text-align:center; margin:30px 0;}
+.zk-box p{color:#d4d4d4; font-size:15px; margin-bottom:18px;}
+.footer{text-align:center; padding:60px 20px 40px; color:#666; font-size:13px; border-top:1px solid #222; margin-top:40px;}
+.footer strong{color:#FFD700;}
+.whatsapp{display:inline-block; background:#25D366; color:#fff; padding:15px 32px; border-radius:10px; text-decoration:none; margin-top:20px; font-weight:700; font-size:15px; font-family:'Montserrat',sans-serif;}
+.booking-bar{position:fixed; bottom:0; left:0; right:0; background:rgba(10,10,10,0.97); border-top:1px solid rgba(255,215,0,0.4); padding:12px 16px; display:flex; gap:10px; z-index:150; backdrop-filter:blur(10px);}
+.booking-bar a{flex:1; text-align:center; padding:13px 8px; border-radius:10px; text-decoration:none; font-family:'Montserrat',sans-serif; font-weight:700; font-size:14px;}
+.booking-bar a.book{background:#FFD700; color:#000;}
+.booking-bar a.wa{background:#25D366; color:#fff;}
+body{padding-bottom:70px;}
+@media(max-width:650px){h1{font-size:1.9rem;} .hero{padding:28px 22px;} .container{padding:15px;} .logo{width:220px;} .grid{grid-template-columns:1fr;}}
+</style>
 </head>
 <body>
-    <!-- Burger Menü -->
-    <button class="burger-btn" id="burgerBtn" aria-label="Menü öffnen">
-        <span></span><span></span><span></span>
-    </button>
-    <div class="nav-backdrop" id="navBackdrop"></div>
-    <nav class="mobile-nav" id="mobileNav">
-        <div class="nav-label">Startseite</div>
-        <a href="/">Startseite</a>
-        <div class="nav-label">Aktuell im Fokus</div>
-        <a href="/krankenkassenwechsel/">Gesundheitsreform – Krankenkassenwechsel & Krankenzusatz</a>
-        <a href="/altersvorsorgedepot-2027/">Altersvorsorgedepot 2027</a>
-        <div class="nav-label">Rechner – 30 Sekunden</div>
-        <a href="/altersvorsorge/">Rentenlücken-Rechner</a>
-        <a href="/berufsunfaehigkeit/">BU-Lückenrechner</a>
-        <a href="/geldanlage/">ETF-Rechner</a>
-        <a href="/immobilie/">Immobilien-Budget-Rechner</a>
-        <div class="nav-label">Komplett-Check</div>
-        <a href="https://zukunftskompass-hannover.de/dennis-rosenburg">Zukunftskompass – 2-Minuten-Check (anonym)</a>
-        <div class="nav-label">Rechtliches</div>
-        <a href="impressum.html" class="small">Impressum</a>
-        <a href="datenschutz.html" class="small">Datenschutz</a>
-    </nav>
+<button class="burger-btn" id="burgerBtn" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
+<div class="nav-backdrop" id="navBackdrop"></div>
+<nav class="mobile-nav" id="mobileNav">
+<div class="nav-label">Startseite</div>
+<a href="/">Startseite</a>
+<a href="https://book.ms/b/Buchungsseite-vonDennisRosenburg1@swisslife-select.de">📅 Termin buchen</a>
+<div class="nav-label">Aktuell im Fokus</div>
+<a href="/krankenkassenwechsel/">Gesundheitsreform – Krankenkassenwechsel & Krankenzusatz</a>
+<a href="/altersvorsorgedepot-2027/">Altersvorsorgedepot 2027</a>
+<div class="nav-label">Wechseln & Sparen</div>
+<a href="/versicherungen-wechseln/">Versicherungen wechseln & sparen</a>
+<a href="/tierkrankenversicherung/">Tierkrankenversicherung</a>
+<div class="nav-label">Rechner – 30 Sekunden</div>
+<a href="/altersvorsorge/">Rentenlücken-Rechner</a>
+<a href="/berufsunfaehigkeit/">BU-Lückenrechner</a>
+<a href="/geldanlage/">ETF-Rechner</a>
+<a href="/immobilie/">Immobilien-Budget-Rechner</a>
+<div class="nav-label">Komplett-Check</div>
+<a href="https://zukunftskompass-hannover.de/dennis-rosenburg">Zukunftskompass – 2-Minuten-Check (anonym)</a>
+<div class="nav-label">Rechtliches</div>
+<a href="/impressum.html" class="small">Impressum</a>
+<a href="/datenschutz.html" class="small">Datenschutz</a>
+</nav>
 
-    <video autoplay muted loop playsinline class="video-bg">
-        <source src="Dennis-bg.MP4" type="video/mp4">
-    </video>
-    <div class="overlay"></div>
-    <div class="container">
-        <div class="header">
-            <img src="logo.PNG" alt="Versteh DeinGeld" class="logo">
-            <p class="logo-text gold">HOL DIR DEINEN FINANZ-TÜV</p>
-            <p class="badge">Ich bin unabhängiger Berater für Privatkunden und Selbstständige | Mein Verdienst ist deine Empfehlung!</p>
-        </div>
+<video autoplay muted loop playsinline class="video-bg"><source src="/Dennis-bg.MP4" type="video/mp4"></video>
+<div class="overlay"></div>
+<div class="container">
+<div class="header">
+<img src="/logo.PNG" alt="Versteh DeinGeld" class="logo">
+<p class="logo-text gold">VERSTEH DEIN GELD</p>
+<p class="badge">Dennis Rosenburg · Bankkaufmann (IHK) · Hannover · Sehnde · Springe · Hildesheim · Lehrte · Umkreis 50 km</p>
+</div>
 
-        <div class="hero">
-            <h1>Was kostet dich dein Geld <span class="gold">jeden Monat</span>, ohne dass du es merkst?</h1>
-            <p>Seit 2010 bin ich im Bankwesen – von der Ausbildung bei der Volksbank, über Jahre als Privatkundenberater und stellv. Filialleiter aktiv, bis zum Filialleiter ab 2019. Ich vergleiche für dich 500+ Versicherer & 8000 ETFs und Anlagemöglichkeiten und berate dich unabhängig zu Altersvorsorge & Immobilien – auf Augenhöhe.</p>
-            <p style="margin-bottom: 28px;">Rechne es dir in 30 Sekunden selbst aus. Kostenlos, ohne Anmeldung.</p>
-            <a href="#rechner" class="btn-gold">Rechner starten – 30 Sekunden</a>
-            <a href="https://zukunftskompass-hannover.de/dennis-rosenburg" class="btn-outline">Komplett-Check in 2 Min. – anonym, ohne Anmeldung</a>
-            <p class="trust">Kein Spam. Erst Ergebnis, dann entscheidest du, ob wir sprechen.</p>
-        </div>
+<div class="hero">
+<h1>Dein Geld. <span class="gold">Einfach verstanden. Ehrlich gerechnet.</span></h1>
+<p><strong style="color:#fff;">Kein Fachchinesisch. Keine Verkaufs-Show. Nur ehrliche Zahlen.</strong><br>Rechne selbst, wo du stehst – Rente, BU, ETF, Haus, Versicherung oder Tier. Und wenn du willst, wechseln wir danach zusammen und sparen dir bares Geld.</p>
+<p style="font-size:13px; color:#999;">Kostenlose Erstinformation · Unverbindlich · Unabhängig</p>
+<a href="#fokus" class="btn-gold">Jetzt Geld-Check starten ↓</a>
+<a href="https://book.ms/b/Buchungsseite-vonDennisRosenburg1@swisslife-select.de" class="btn-booking">📅 Direkt Termin buchen →</a>
+<a href="https://zukunftskompass-hannover.de/dennis-rosenburg" class="btn-outline">Oder: Komplett-Check in 2 Min. →</a>
+</div>
 
-        <!-- ================= FOKUS-BLOCK – HIER NUR DIESE STELLE ÄNDERN ================= -->
-        <!-- FOKUS ÄNDERN - ANFANG: Titel, Text und Link hier tauschen, Rest bleibt gleich -->
-        <div class="fokus-label">🔥 Aktuell im Fokus</div>
+<!-- ===== FOKUS-BLOCK – BEIDE THEMEN BLEIBEN ===== -->
 
-        <div class="fokus-card">
-            <span class="tag">Gesundheitsreform</span>
-            <h3>Krankenkasse wechseln oder Krankenzusatz?</h3>
-            <p>Die Beiträge steigen. Ein Wechsel kann dir mehrere hundert Euro im Jahr sparen – aber nur, wenn Leistungen und Zusatzbeitrag wirklich passen. Oder ist ein Krankenzusatz für Zahn & Krankenhaus die bessere Lösung für dich?</p>
-            <a href="/krankenkassenwechsel/">Zum Krankenkassen-Check →</a>
-        </div>
+<div class="focus-card" id="fokus">
+<span class="tag">🔥 AKTUELL IM FOKUS</span>
+<h2>Gesundheitsreform + Altersvorsorgedepot 2027</h2>
+<p>Zwei Dinge, die dich 2027 richtig Geld kosten – oder sparen – können:</p>
+<ul>
+<li><b style="color:#fff;">Gesundheitsreform:</b> Krankenkassenbeiträge steigen, Familienversicherung ab 2028 strenger. Wer jetzt nicht wechselt / ergänzt, zahlt jahrelang zu viel.</li>
+<li><b style="color:#fff;">Altersvorsorgedepot 2027:</b> 50% Förderung vom Staat, ab 10 € im Monat, auch noch mit 60+. Wer 2027 nicht startet, verschenkt bis 540 € im Jahr.</li>
+</ul>
+<a href="/krankenkassenwechsel/" class="btn-gold">Gesundheitsreform prüfen →</a>
+<a href="/altersvorsorgedepot-2027/" class="btn-outline">Altersvorsorgedepot 2027 – 50% Förderung →</a>
+<a href="https://book.ms/b/Buchungsseite-vonDennisRosenburg1@swisslife-select.de" class="btn-booking">📅 Dazu Termin buchen →</a>
+</div>
 
-        <div class="fokus-card">
-            <span class="tag">Altersvorsorge ab 2027</span>
-            <h3>Altersvorsorgedepot 2027 – das neue Riester?</h3>
-            <p>Ab 2027 kommt das staatlich geförderte Altersvorsorgedepot. Was gilt wirklich, wer bekommt Förderung und für wen lohnt es sich mehr als ein normales ETF-Depot?</p>
-            <a href="/altersvorsorgedepot-2027/">Zum Depot-Check →</a>
-        </div>
-        <!-- FOKUS ÄNDERN - ENDE -->
+<!-- ===== ENDE FOKUS-BLOCK ===== -->
 
-        <div class="bereiche" id="rechner">
-            <h2>Rechne es dir selbst aus: <span class="gold">4 Rechner</span></h2>
-            <p class="sub">30 Sekunden, kostenlos, ohne Anmeldung – Ergebnis sofort.</p>
-            <div class="grid">
-                <a href="/altersvorsorge/" class="karte"><span class="icon">👴</span><h3>RENTENLÜCKE</h3><p>Reicht meine Rente später?</p><span class="cta">Jetzt rechnen →</span></a>
-                <a href="/berufsunfaehigkeit/" class="karte"><span class="icon">💼</span><h3>BU-LÜCKE</h3><p>Bin ich bei Krankheit geschützt?</p><span class="cta">Jetzt rechnen →</span></a>
-                <a href="/geldanlage/" class="karte"><span class="icon">📈</span><h3>ETF vs. TAGESGELD</h3><p>Arbeitet mein Geld für mich?</p><span class="cta">Jetzt rechnen →</span></a>
-                <a href="/immobilie/" class="karte"><span class="icon">🏠</span><h3>IMMOBILIEN-BUDGET</h3><p>Was kann ich mir leisten?</p><span class="cta">Jetzt rechnen →</span></a>
-                <a href="/krankenkassenwechsel/" class="karte"><span class="icon">🏥</span><h3>KRANKENKASSE</h3><p>Wechseln oder Zusatz?</p><span class="cta">Zum Check →</span></a>
-                <a href="/altersvorsorgedepot-2027/" class="karte"><span class="icon">🔑</span><h3>DEPOT 2027</h3><p>Lohnt sich das neue Depot?</p><span class="cta">Zum Check →</span></a>
-            </div>
-        </div>
+<!-- ===== VERSICHERUNGEN WECHSELN & SPAREN – DIREKT DANACH ===== -->
 
-        <div class="zk-box">
-            <h2>Einmal <span class="gold">alles</span> checken?</h2>
-            <p>Die Rechner oben zeigen dir je 1 Bereich. Willst du die komplette Auswertung über alle Bereiche?</p>
-            <ul>
-                <li>✓ 8 Fragen – ca. 2 Minuten</li>
-                <li>✓ Anonym – ohne Anmeldung</li>
-                <li>✓ Ergebnis sofort sichtbar</li>
-                <li>✓ Danach: Termin online 30 Min. oder persönlich in Hannover 60 Min.</li>
-            </ul>
-            <a href="https://zukunftskompass-hannover.de/dennis-rosenburg" class="btn-gold">Zum 2-Minuten-Check auf Zukunftskompass →</a>
-            <p class="trust" style="margin-top:14px;">Zukunftskompass Hannover – Dennis Rosenburg, Bankkaufmann (IHK)</p>
-        </div>
+<div class="sparen-card" id="sparen">
+<span class="tag">💰 WECHSELN & SPAREN</span>
+<h2>Versicherungen wechseln & sparen</h2>
+<p>Wer Kfz, Haftpflicht, Hausrat & Co. seit Jahren nicht geprüft hat, zahlt oft <b style="color:#fff;">300–800 € im Jahr zu viel</b> – bei gleicher oder sogar besserer Leistung.</p>
+<ul>
+<li><b style="color:#fff;">Kfz, Haftpflicht, Hausrat, Rechtsschutz, BU & Co.</b> – alles auf einmal geprüft</li>
+<li><b style="color:#fff;">Du musst nichts selbst kündigen</b> – das mache ich für dich, ohne Lücke</li>
+<li><b style="color:#fff;">Leistung + Preis zusammen verglichen</b> – nicht nur billiger, sondern besser</li>
+</ul>
+<a href="/versicherungen-wechseln/" class="btn-gold">Sparpotenzial rechnen →</a>
+<a href="https://wa.me/491725693073?text=Hi%20Dennis,%20check%20mal%20meine%20Versicherungen%20-%20zahle%20ich%20zu%20viel?" class="btn-outline">Verträge per WhatsApp checken →</a>
+<a href="https://book.ms/b/Buchungsseite-vonDennisRosenburg1@swisslife-select.de" class="btn-booking">📅 Spar-Check Termin buchen →</a>
+</div>
 
-        <div class="bereiche">
-            <h2>Was dich erwartet: <span class="gold">Diese Bereiche</span> checke ich für dich</h2>
-            <div class="grid">
-                <div class="karte"><span class="icon">🛡️</span><h3>VERSICHERUNGEN</h3><p>Zahl ich zu viel?</p></div>
-                <div class="karte"><span class="icon">🏥</span><h3>KRANKENVERSICHERUNG</h3><p>GKV oder PKV?</p></div>
-                <div class="karte"><span class="icon">💼</span><h3>BERUFSUNFÄHIGKEIT</h3><p>Bin ich geschützt?</p></div>
-                <div class="karte"><span class="icon">🏠</span><h3>EIGENHEIM</h3><p>Was kann ich mir leisten?</p></div>
-                <div class="karte"><span class="icon">📈</span><h3>GELDANLAGE</h3><p>Arbeitet mein Geld für mich?</p></div>
-                <div class="karte"><span class="icon">👴</span><h3>ALTERSVORSORGE</h3><p>Reicht meine Rente später?</p></div>
-                <div class="karte"><span class="icon">🔑</span><h3>IMMOBILIENVERMITTLUNG</h3><p>Kaufen, verkaufen oder finanzieren?</p></div>
-            </div>
-        </div>
+<!-- ===== DANACH: DIE ANDEREN THEMEN ===== -->
 
-        <div class="footer">
-            <p><strong>Dennis Rosenburg | Finanzberater bei SwissLife Select</strong></p>
-            <p style="margin: 14px 0; line-height: 1.6;">Erlaubnis nach §34d Abs. 1 GewO als Versicherungsvertreter, Registernr. D-S99A-TDKWC-91. Erlaubnis nach §34f Abs. 1 S. 1 Nr. 1 GewO als Finanzanlagenvermittler, Registernr. D-F-133-56EH-08. Zuständige Erlaubnisbehörde: IHK Hannover, Bischofsholer Damm 91, 30173 Hannover. Vermittlerregister: www.vermittlerregister.info. Erstinformation auf Anfrage.</p>
-            <a href="https://wa.me/491725693073?text=Hi%20Dennis,%20ich%20hab%20deinen%20Rechner%20gemacht" class="whatsapp">💬 WhatsApp: Direkte Frage stellen</a>
-        </div>
-    </div>
-    
-    <script>
-        // Burger Menü
-        const burgerBtn = document.getElementById('burgerBtn');
-        const mobileNav = document.getElementById('mobileNav');
-        const navBackdrop = document.getElementById('navBackdrop');
-        function toggleNav() {
-            burgerBtn.classList.toggle('open');
-            mobileNav.classList.toggle('open');
-            navBackdrop.classList.toggle('open');
-            document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
-        }
-        burgerBtn.addEventListener('click', toggleNav);
-        navBackdrop.addEventListener('click', toggleNav);
-    </script>
-    
-<!-- Footer -->
-<footer style="background: #000000; color: #ffffff; padding: 40px 20px; text-align: center; font-size: 14px; margin-top: 60px; border-top: 2px solid #f59e0b;">
-    <div style="max-width: 800px; margin: 0 auto;">
-        <p style="margin-bottom: 20px; font-size: 18px; color: #ffffff; font-weight: bold;">
-            DENNIS ROSENBURG – <span style="color: #f59e0b;">VERSTEH DEIN GELD</span>
-        </p>
-        
-        <p style="margin-bottom: 25px;">
-            <a href="impressum.html" style="color: #ffffff; text-decoration: none; margin: 0 15px; transition: 0.3s;" onmouseover="this.style.color='#f59e0b'" onmouseout="this.style.color='#ffffff'">Impressum</a>
-            <span style="color: #f59e0b;">|</span> 
-            <a href="datenschutz.html" style="color: #ffffff; text-decoration: none; margin: 0 15px; transition: 0.3s;" onmouseover="this.style.color='#f59e0b'" onmouseout="this.style.color='#ffffff'">Datenschutz</a>
-            <span style="color: #f59e0b;">|</span> 
-            <a href="https://wa.me/491725693073" target="_blank" style="color: #ffffff; text-decoration: none; margin: 0 15px; transition: 0.3s;" onmouseover="this.style.color='#f59e0b'" onmouseout="this.style.color='#ffffff'">WhatsApp</a>
-            <span style="color: #f59e0b;">|</span> 
-            <a href="https://www.instagram.com/dennis.rosenburg.sls" target="_blank" style="color: #ffffff; text-decoration: none; margin: 0 15px; transition: 0.3s;" onmouseover="this.style.color='#f59e0b'" onmouseout="this.style.color='#ffffff'">Instagram</a>
-        </p>
+<div class="card" id="rechner">
+<h2>🧮 Deine Geld-Check Rechner – 30 Sekunden, kostenlos</h2>
+<p>Wähle ein Thema. Kein Formular, kein Anmelden. Einfach rechnen.</p>
+<div class="grid">
+<a href="/altersvorsorge/" class="tile"><span class="emoji">👴</span><b>Rentenlücken-Rechner</b><span>Wie viel fehlt dir in der Rente?</span></a>
+<a href="/berufsunfaehigkeit/" class="tile"><span class="emoji">🛡️</span><b>BU-Lückenrechner</b><span>Was, wenn du nicht mehr arbeiten kannst?</span></a>
+<a href="/geldanlage/" class="tile"><span class="emoji">📈</span><b>ETF-Rechner</b><span>Was wird aus deinem ETF – nach Steuern?</span></a>
+<a href="/immobilie/" class="tile"><span class="emoji">🏠</span><b>Haus-Budget-Rechner</b><span>Wie viel Haus kannst du dir leisten?</span></a>
+<a href="/tierkrankenversicherung/" class="tile"><span class="emoji">🐶</span><b>Tierkrankenversicherung</b><span>Was kostet eine OP wirklich?</span></a>
+<a href="/versicherungen-wechseln/" class="tile"><span class="emoji">💰</span><b>Versicherungen wechseln</b><span>Wie viel zahlst du zu viel?</span></a>
+</div>
+<p style="font-size:13px; color:#888; text-align:center;">Alle Rechner sind unverbindliche Beispielrechnungen, keine Garantie, keine Beratung.</p>
+</div>
 
-        <p style="font-size: 12px; color: #999; margin-top: 25px; line-height: 1.6;">
-            © 2026 Dennis Rosenburg. Alle Rechte vorbehalten.<br>
-            <span style="color: #f59e0b;">Kostenlose Erstinformation</span> – unverbindlich & unabhängig.
-        </p>
-    </div>
+<div class="card">
+<h2>👋 Wer ist Dennis?</h2>
+<p><strong style="color:#fff;">Dennis Rosenburg, Bankkaufmann (IHK), Hannover.</strong></p>
+<p>Seit 2010 im Bankwesen, Volksbank, Filialleiter ab 2019. Ich vergleiche 500+ Versicherer & 8000 ETFs – und erkläre dir dein Geld so, dass du es wirklich verstehst.</p>
+<p>Kein Druck, kein Kleingedrucktes-Verstecken. Du bekommst ehrliche Zahlen – und entscheidest selbst.</p>
+<ul>
+<li>14 Jahre Bank-Erfahrung</li>
+<li>Erlaubnis §34d + §34f – offiziell bei der IHK Hannover registriert</li>
+<li>Hannover, Sehnde, Springe, Hildesheim, Lehrte + 50 km Umkreis – vor Ort oder per Video</li>
+<li>Vertriebspartner Swiss Life Select ab 01.07.2026</li>
+</ul>
+<a href="https://book.ms/b/Buchungsseite-vonDennisRosenburg1@swisslife-select.de" class="btn-gold">📅 Termin buchen →</a>
+<a href="https://www.instagram.com/dennis.rosenburg.sls" class="btn-outline">Auf Instagram folgen →</a>
+</div>
+
+<div class="zk-box">
+<h2>Einmal <span class="gold">alles</span> checken?</h2>
+<p>Die Rechner oben sind für <b style="color:#fff;">ein Thema</b>. Der Zukunftskompass ist für <b style="color:#fff;">alles</b>.</p>
+<p>8 Fragen, ca. 2 Minuten, anonym, Ergebnis sofort.<br>Danach weißt du, wo du gut stehst – und wo du Geld verschenkst.</p>
+<a href="https://zukunftskompass-hannover.de/dennis-rosenburg" class="btn-gold">Zum 2-Minuten-Check auf Zukunftskompass →</a>
+<p style="font-size:13px; color:#888; margin-top:12px;">Oder direkt Termin buchen – oder per WhatsApp:</p>
+<a href="https://book.ms/b/Buchungsseite-vonDennisRosenburg1@swisslife-select.de" class="btn-booking">📅 Termin buchen →</a>
+<a href="https://wa.me/491725693073?text=Hi%20Dennis,%20ich%20will%20mal%20checken,%20wo%20ich%20stehe" class="whatsapp">💬 WhatsApp: Check starten</a>
+</div>
+
+<div class="card" style="text-align:center;">
+<p style="font-size:13px; color:#999;"><strong style="color:#FFD700;">Dennis Rosenburg</strong> · Bankkaufmann (IHK) · Hannover<br>Seit 2010 im Bankwesen, Volksbank, Filialleiter ab 2019.<br><span style="color:#666;">Zuletzt aktualisiert: 16.12.2026</span></p>
+</div>
+
+<div class="footer">
+<p><strong>Dennis Rosenburg | Finanzberater bei SwissLife Select</strong></p>
+<p style="margin:14px 0; line-height:1.6;">Erlaubnis nach §34d Abs. 1 GewO als Versicherungsvertreter, Registernr. D-S99A-TDKWC-91. Erlaubnis nach §34f Abs. 1 S. 1 Nr. 1 GewO als Finanzanlagenvermittler, Registernr. D-F-133-56EH-08. Zuständige Erlaubnisbehörde: IHK Hannover, Bischofsholer Damm 91, 30173 Hannover. Vermittlerregister: www.vermittlerregister.info. Erstinformation auf Anfrage.</p>
+</div>
+</div>
+
+<div class="booking-bar">
+<a href="https://book.ms/b/Buchungsseite-vonDennisRosenburg1@swisslife-select.de" class="book">📅 Termin buchen</a>
+<a href="https://wa.me/491725693073" class="wa">💬 WhatsApp</a>
+</div>
+
+<script>
+const burgerBtn=document.getElementById('burgerBtn'); const mobileNav=document.getElementById('mobileNav'); const navBackdrop=document.getElementById('navBackdrop');
+function toggleNav(){ burgerBtn.classList.toggle('open'); mobileNav.classList.toggle('open'); navBackdrop.classList.toggle('open'); document.body.style.overflow=mobileNav.classList.contains('open')?'hidden':''; }
+burgerBtn.addEventListener('click',toggleNav); navBackdrop.addEventListener('click',toggleNav);
+</script>
+
+<footer style="background:#000000; color:#ffffff; padding:40px 20px; text-align:center; font-size:14px; margin-top:60px; border-top:2px solid #f59e0b;">
+<div style="max-width:800px; margin:0 auto;">
+<p style="margin-bottom:20px; font-size:18px; color:#ffffff; font-weight:bold;">DENNIS ROSENBURG – <span style="color:#f59e0b;">VERSTEH DEIN GELD</span></p>
+<p style="margin-bottom:25px;">
+<a href="/impressum.html" style="color:#ffffff; text-decoration:none; margin:0 15px;">Impressum</a><span style="color:#f59e0b;">|</span>
+<a href="/datenschutz.html" style="color:#ffffff; text-decoration:none; margin:0 15px;">Datenschutz</a><span style="color:#f59e0b;">|</span>
+<a href="https://wa.me/491725693073" target="_blank" style="color:#ffffff; text-decoration:none; margin:0 15px;">WhatsApp</a><span style="color:#f59e0b;">|</span>
+<a href="https://www.instagram.com/dennis.rosenburg.sls" target="_blank" style="color:#ffffff; text-decoration:none; margin:0 15px;">Instagram</a>
+</p>
+<p style="font-size:12px; color:#999; margin-top:25px; line-height:1.6;">© 2026 Dennis Rosenburg. Alle Rechte vorbehalten.<br><span style="color:#f59e0b;">Kostenlose Erstinformation</span> – unverbindlich & unabhängig.</p>
+</div>
 </footer>
 </body>
 </html>
